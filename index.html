@@ -3,102 +3,157 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Prototype – Appli de communication MK</title>
+<meta name="theme-color" content="#0E7C86">
+<title>Shilouha kiné</title>
 <style>
-:root{--bg:#F1F6F6;--surface:#fff;--ink:#12303A;--muted:#5B7480;--line:#D5E2E4;--brand:#0E7C86;--brand-ink:#fff;--accent:#F2C230;--accent-ink:#3A2D00;--soft:#DDEFF0;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1C21;--surface:#14282F;--ink:#E6F1F2;--muted:#93AAB2;--line:#244048;--brand:#3FB8C2;--brand-ink:#04242A;--soft:#17363D}}
-:root[data-theme="dark"]{--bg:#0D1C21;--surface:#14282F;--ink:#E6F1F2;--muted:#93AAB2;--line:#244048;--brand:#3FB8C2;--brand-ink:#04242A;--soft:#17363D}
-*{box-sizing:border-box}
+:root{--bg:#F1F6F6;--sf:#fff;--ink:#12303A;--mu:#5B7480;--ln:#D5E2E4;--br:#0E7C86;--bi:#fff;--ac:#F2C230;--ai:#3A2D00;--so:#DDEFF0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0D1C21;--sf:#14282F;--ink:#E6F1F2;--mu:#93AAB2;--ln:#244048;--br:#3FB8C2;--bi:#04242A;--so:#17363D}}
+*{box-sizing:border-box}[hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif}
-.app{max-width:460px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:14px 16px 8px}
-h1{font-size:1.25rem;margin:0 0 2px;letter-spacing:-.01em}
-.sub{color:var(--muted);font-size:.85rem;margin:0 0 10px}
-.note{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:.8rem;color:var(--ink);margin-bottom:10px}
-.search{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit}
-.search:focus,.chip:focus-visible,.tab:focus-visible,.card button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
-.langs{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-.chip{border:1.5px solid var(--brand);background:transparent;color:var(--brand);border-radius:999px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink)}
-.tabs{display:flex;gap:4px;overflow-x:auto;padding:4px 16px 0;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:calc(env(safe-area-inset-top,0px) + 0px);scrollbar-width:none}
-.tab{flex:0 0 auto;border:0;background:none;color:var(--muted);font:inherit;font-size:.9rem;padding:10px 10px 9px;border-bottom:3px solid transparent;cursor:pointer}
-.tab[aria-selected="true"]{color:var(--ink);font-weight:650;border-bottom-color:var(--brand)}
-main{padding:12px 16px 40px;flex:1}
-.count{color:var(--muted);font-size:.8rem;margin:2px 0 8px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
-.card>button.head{all:unset;box-sizing:border-box;display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;padding:14px;cursor:pointer;font-weight:600}
-.card>button.head:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
-.chev{transition:transform .2s;color:var(--muted)}
-.card.open .chev{transform:rotate(180deg)}
-.body{display:none;padding:0 14px 14px}
-.card.open .body{display:block}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
-.row b{display:block;font-size:.78rem;color:var(--muted);font-weight:500}
-.row span{font-style:italic;color:var(--muted)}
-.play{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);font-size:1rem;cursor:pointer}
-.media{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.ph{border:1.5px dashed var(--line);border-radius:10px;padding:14px 8px;text-align:center;font-size:.8rem;color:var(--muted);background:var(--bg)}
-.ph svg{display:block;margin:0 auto 4px}
-.empty{text-align:center;color:var(--muted);padding:30px 10px}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:.85rem;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}
+.app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:1px}
+.hero{position:relative;height:170px;overflow:hidden;border-radius:0 0 24px 24px}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .tx{position:absolute;left:18px;top:16px;right:18px;color:#0B3B42}
+.hero h1{margin:0;font-size:1.7rem;letter-spacing:-.02em}
+.hero p{margin:2px 0 0;font-size:.85rem}
+.fls{display:flex;gap:6px;margin-top:8px}
+.fl svg{width:24px;height:16px;border-radius:3px;border:1px solid rgba(0,0,0,.25);display:block}
+.sw{padding:14px 16px 4px}
+.search{width:100%;padding:13px 14px;border:1.5px solid var(--ln);border-radius:14px;background:var(--sf);color:var(--ink);font:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px}
+.tile{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px 12px;text-align:left;min-height:96px;display:flex;flex-direction:column;gap:4px}
+.tile .ic{font-size:1.6rem}.tile b{font-size:.95rem}.tile small{color:var(--mu);font-size:.75rem}
+.tile:active{background:var(--so)}
+.top{display:flex;align-items:center}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:4;display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--ln)}
+.bar button{border:0;background:var(--so);border-radius:10px;padding:8px 12px;font-size:.9rem}
+.bar h2{margin:0;font-size:1.05rem}
+.wrap{padding:12px 16px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.chip{flex:0 0 auto;border:1.5px solid var(--br);background:transparent;color:var(--br);border-radius:999px;padding:7px 14px;font-size:.9rem}
+.chip[aria-pressed="true"]{background:var(--br);color:var(--bi)}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.card .head{all:unset;box-sizing:border-box;flex:1;padding:15px 14px;font-weight:600;cursor:pointer}
+.card .head:focus-visible{outline:3px solid var(--ac);outline-offset:-3px}
+.fav{border:0;background:none;font-size:1.4rem;padding:8px 14px;color:var(--br)}
+.sub{display:block;font-weight:400;color:var(--mu);font-size:.75rem}
+.body{padding:0 14px 14px}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--ln)}
+.ln{flex:1;font-weight:500}
+.play{width:46px;height:46px;border-radius:50%;border:0;background:var(--ac);color:var(--ai);font-size:1.05rem}
+.media{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.mb{border:1.5px dashed var(--ln);background:var(--bg);border-radius:10px;padding:10px;font-size:.85rem;color:var(--mu)}
+.slot img,.slot video{width:100%;border-radius:10px;margin-top:8px}
+.code{font-size:.7rem;color:var(--mu);padding-top:6px;word-break:break-all}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--sf);border-top:1px solid var(--ln);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+.nav div{display:flex;width:100%;max-width:480px}
+.nav button{flex:1;border:0;background:none;padding:9px 0 8px;font-size:.72rem;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav button span{font-size:1.3rem}.nav button[aria-current="page"]{color:var(--br);font-weight:650}
+.empty{text-align:center;color:var(--mu);padding:30px 10px}
+.stat{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.stat b{font-size:1.4rem;color:var(--br)}
+textarea{width:100%;min-height:200px;border:1.5px solid var(--ln);border-radius:12px;background:var(--sf);color:var(--ink);font:inherit;padding:12px}
+.btn{border:0;background:var(--br);color:var(--bi);border-radius:10px;padding:10px 14px;margin:8px 8px 0 0}
+.btn.alt{background:var(--so);color:var(--ink)}
+.foot{color:var(--mu);font-size:.75rem;text-align:center;padding:10px 16px}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:.85rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;text-align:center;max-width:90%}
 .toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
-<header>
-  <h1>Communiquer en soins</h1>
-  <p class="sub">Kinésithérapeute et patient mahorais</p>
-  <div class="note">Prototype d’interface : phrases d’exemple, traductions, audios, images et vidéos à venir.</div>
-  <input class="search" id="q" type="search" placeholder="Rechercher un mot ou une phrase" aria-label="Rechercher">
-  <div class="langs" id="langs" role="group" aria-label="Langues affichées"></div>
-</header>
-<nav class="tabs" id="tabs" role="tablist" aria-label="Rubriques"></nav>
-<main><div class="count" id="count"></div><div id="list"></div></main>
+<div id="hometop">
+ <div class="hero">
+  <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="170" fill="#BFE6E4"/><circle cx="318" cy="52" r="24" fill="#F7D774"/><path d="M0 122L55 80 85 100 130 62 195 122Z" fill="#2F8F7B"/><path d="M150 122L215 90 255 110 305 84 400 122Z" fill="#3FA58F"/><path d="M0 120Q50 110 100 120T200 120T300 120T400 120V170H0Z" fill="#0E7C86"/><path d="M0 142Q50 132 100 142T200 142T300 142T400 142V170H0Z" fill="#0A5F68"/></svg>
+  <div class="tx"><h1>Shilouha kiné</h1><p>Communiquer en soins avec les patients mahorais</p><div class="fls" id="hf"></div></div>
+ </div>
+ <div class="sw"><input class="search" id="q" type="search" placeholder="Rechercher un mot ou une phrase" aria-label="Rechercher"></div>
 </div>
+<div class="bar" id="topbar" hidden><button id="back">← Accueil</button><h2 id="ttl"></h2></div>
+<div id="view"></div>
+</div>
+<nav class="nav" aria-label="Navigation"><div id="nav"></div></nav>
 <div class="toast" id="toast" role="status"></div>
 <script>
-var TABS=[["phr","Phrases utiles"],["voc","Vocabulaire"],["msk","Musculo-squelettique"],["neu","Neuro"],["teg","Tégumentaire"]];
-var LANGS=["Shimaoré","Comorien","Kibushi"];
-var DATA=[
-["phr","Bonjour, je suis votre kinésithérapeute."],["phr","Comprenez-vous ce que je vous dis ?"],["phr","Où avez-vous mal ?"],["phr","Je vais vous toucher, êtes-vous d’accord ?"],["phr","Respirez profondément."],["phr","Dites-moi si la douleur augmente."],["phr","Nous allons faire une pause."],
-["voc","Douleur"],["voc","Genou"],["voc","Épaule"],["voc","Dos"],["voc","Main"],["voc","Marcher"],["voc","Fatigué"],
-["msk","Pliez le genou."],["msk","Levez le bras."],["msk","Asseyez-vous au bord du lit."],["msk","Poussez contre ma main."],
-["neu","Serrez ma main."],["neu","Bougez les orteils."],["neu","Sentez-vous ce contact ?"],["neu","Fermez les yeux."],
-["teg","Je vais regarder votre cicatrice."],["teg","Est-ce que la peau tire ?"],["teg","Ne grattez pas la zone."],["teg","Appliquez la crème deux fois par jour."]
+var FRf='<svg viewBox="0 0 3 2"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>';
+var KMf='<svg viewBox="0 0 3 2"><rect width="3" height=".5" fill="#FCD116"/><rect y=".5" width="3" height=".5" fill="#fff"/><rect y="1" width="3" height=".5" fill="#CE1126"/><rect y="1.5" width="3" height=".5" fill="#3A75C4"/><path d="M0 0L1.2 1 0 2Z" fill="#3D8E33"/></svg>';
+var MGf='<svg viewBox="0 0 3 2"><rect width="1" height="2" fill="#fff"/><rect x="1" width="2" height="1" fill="#FC3D32"/><rect x="1" y="1" width="2" height="1" fill="#007E3A"/></svg>';
+var LG=[{k:"shi",n:"Shimaoré",f:FRf},{k:"com",n:"Comorien",f:KMf},{k:"kib",n:"Kibushi",f:MGf}];
+var CH=["Anamnèse","Bilan","Consignes / exercices"];
+var CATS=[
+{id:"pres",n:"Présentation du kiné",i:"👋",d:"Se présenter",s:null,x:[["Bonjour, je suis votre kinésithérapeute.","Je vais m’occuper de vous pendant la séance.","Je travaille avec l’équipe médicale qui vous suit.","Si vous ne comprenez pas, dites-le-moi."]]},
+{id:"voc",n:"Vocabulaire",i:"🗣️",d:"Mots du quotidien",s:null,x:[["Oui","Non","Merci","Je ne comprends pas","Doucement","Attendez","Fatigué","De l’eau"]]},
+{id:"corps",n:"Parties du corps",i:"🦴",d:"Nommer le corps",s:null,x:[["Tête","Cou","Épaule","Bras","Main","Poitrine","Ventre","Dos","Hanche","Genou","Pied"]]},
+{id:"cons",n:"Consentement",i:"✅",d:"Demander l’accord",s:null,x:[["Je vais vous toucher, êtes-vous d’accord ?","Puis-je vous installer sur le lit ?","Vous pouvez arrêter à tout moment.","Je dois découvrir la zone à soigner, est-ce possible ?"]]},
+{id:"dou",n:"Douleur",i:"😣",d:"Localiser et évaluer",s:null,x:[["Où avez-vous mal ?","Avez-vous mal en ce moment ?","La douleur est-elle forte ?","Est-ce que ça pique, ça tire ou ça serre ?","Dites-moi si la douleur augmente."]]},
+{id:"neu",n:"Champ neurologique",i:"🧠",d:"Anamnèse, bilan, exercices",s:CH,x:[["Avez-vous des fourmillements ?","Avez-vous du mal à marcher ?","Avez-vous fait des chutes récemment ?"],["Serrez ma main.","Bougez les orteils.","Sentez-vous ce contact ?","Fermez les yeux."],["Levez la jambe doucement.","Essayez de vous lever avec mon aide.","Répétez dix fois."]]},
+{id:"resp",n:"Champ respiratoire",i:"🫁",d:"Anamnèse, bilan, exercices",s:CH,x:[["Toussez-vous ?","Avez-vous du mal à respirer ?","Avez-vous des crachats ?"],["Respirez profondément.","Toussez fort.","Soufflez dans ma main."],["Inspirez par le nez.","Soufflez doucement par la bouche.","Toussez pour dégager."]]},
+{id:"msk",n:"Champ musculo-squelettique",i:"💪",d:"Anamnèse, bilan, exercices",s:CH,x:[["Depuis quand avez-vous mal ?","Avez-vous eu une chute ou un accident ?","Quel métier faites-vous ?"],["Pliez le genou.","Levez le bras.","Poussez contre ma main."],["Faites cet exercice dix fois.","Marchez doucement.","Reposez-vous entre chaque série."]]},
+{id:"teg",n:"Champ tégumentaire",i:"🩹",d:"Anamnèse, bilan, exercices",s:CH,x:[["Comment s’est faite cette plaie ?","Avez-vous des démangeaisons ?","Avez-vous mal à la cicatrice ?"],["Je vais regarder votre peau.","Est-ce que la peau tire ?","Pouvez-vous bouger cette zone ?"],["Ne grattez pas la zone.","Appliquez la crème deux fois par jour.","Protégez la cicatrice du soleil."]]}
 ];
-var state={tab:"phr",q:"",langs:{Shimaoré:true,Comorien:true,Kibushi:true},open:null};
+var IDX={},ALL=[];
+CATS.forEach(function(c,ci){c.x.forEach(function(L,si){L.forEach(function(t,ii){var id=c.id+"-"+si+"-"+ii;IDX[id]={fr:t,c:c,si:si};ALL.push(id)})})});
+function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var FAV=ld("sk_fav",{}),ST=ld("sk_st",{o:{},p:{}}),MEMO=ld("sk_memo","");
+var S={v:"home",c:null,s:0,q:"",o:null,ids:false};
 var $=function(i){return document.getElementById(i)};
-var svgImg='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>';
-var svgVid='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>';
-var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},1800)}
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
-function renderTabs(){var h="";TABS.forEach(function(t){h+='<button class="tab" role="tab" data-t="'+t[0]+'" aria-selected="'+(state.tab===t[0])+'">'+t[1]+'</button>'});$("tabs").innerHTML=h}
-function renderLangs(){var h="";LANGS.forEach(function(l){h+='<button class="chip" data-l="'+l+'" aria-pressed="'+state.langs[l]+'">'+l+'</button>'});$("langs").innerHTML=h}
-function renderList(){
-  var q=norm(state.q.trim());var searching=q.length>0;var out="",n=0;
-  DATA.forEach(function(d,i){
-    if(!searching&&d[0]!==state.tab)return;
-    if(searching&&norm(d[1]).indexOf(q)<0)return;
-    n++;var open=state.open===i;
-    var tabName=TABS.filter(function(t){return t[0]===d[0]})[0][1];
-    out+='<div class="card'+(open?' open':'')+'"><button class="head" data-i="'+i+'" aria-expanded="'+open+'"><span>'+d[1]+(searching?'<br><small style="color:var(--muted);font-weight:400">'+tabName+'</small>':'')+'</span><span class="chev">▾</span></button><div class="body">';
-    LANGS.forEach(function(l){if(state.langs[l])out+='<div class="row"><div><b>'+l+'</b><span>Traduction à venir</span></div><button class="play" data-a="'+l+'" aria-label="Écouter en '+l+'">▶</button></div>'});
-    out+='<div class="media"><div class="ph">'+svgImg+'Image à venir</div><div class="ph">'+svgVid+'Vidéo à venir</div></div></div></div>';
-  });
-  $("count").textContent=n+(n>1?" entrées":" entrée")+(searching?" trouvées":"");
-  $("list").innerHTML=n?out:'<div class="empty">Aucun résultat. Essayez un autre mot ou une autre rubrique.</div>';
-}
-$("tabs").addEventListener("click",function(e){var b=e.target.closest(".tab");if(!b)return;state.tab=b.dataset.t;state.open=null;$("q").value="";state.q="";renderTabs();renderList()});
-$("langs").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;state.langs[b.dataset.l]=!state.langs[b.dataset.l];renderLangs();renderList()});
-$("q").addEventListener("input",function(e){state.q=e.target.value;state.open=null;renderList()});
-$("list").addEventListener("click",function(e){
-  var p=e.target.closest(".play");if(p){toast("Audio "+p.dataset.a+" : bientôt disponible");return}
-  var h=e.target.closest(".head");if(!h)return;var i=+h.dataset.i;state.open=state.open===i?null:i;renderList();
-});
-renderTabs();renderLangs();renderList();
+var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},1800)}
+function card(id,showCat){
+ var it=IDX[id],o=S.o===id,f=FAV[id],h='<div class="card"><div class="top"><button class="head" data-o="'+id+'" aria-expanded="'+o+'">'+it.fr+(showCat?'<span class="sub">'+it.c.n+(it.c.s?' · '+it.c.s[it.si]:'')+'</span>':'')+'</button><button class="fav" data-f="'+id+'" aria-pressed="'+!!f+'" aria-label="Favori">'+(f?'♥':'♡')+'</button></div>';
+ if(o){h+='<div class="body">';LG.forEach(function(l){h+='<div class="row"><span class="fl">'+l.f+'</span><span class="ln">'+l.n+'</span><button class="play" data-p="'+id+'" data-l="'+l.k+'" aria-label="Écouter en '+l.n+'">▶</button></div>'});
+ h+=(S.ids?'<div class="code">Codes audio : '+id+'-shi.mp3, '+id+'-com.mp3, '+id+'-kib.mp3</div>':'')+'<div class="media"><button class="mb" data-m="i" data-id="'+id+'">🖼 Image</button><button class="mb" data-m="v" data-id="'+id+'">🎬 Vidéo</button></div><div class="slot"></div></div>'}
+ return h+'</div>'}
+function setBar(t){$("hometop").hidden=S.v!=="home";$("topbar").hidden=S.v==="home";$("ttl").textContent=t||""}
+function render(){
+ var h="",v=S.v;
+ document.querySelectorAll("#nav button").forEach(function(b){b.setAttribute("aria-current",b.dataset.v===v||(v==="cat"&&b.dataset.v==="home")?"page":"false")});
+ if(v==="home"){setBar();var q=norm(S.q.trim());
+  if(!q){h+='<div class="grid">';CATS.forEach(function(c){h+='<button class="tile" data-c="'+c.id+'"><span class="ic">'+c.i+'</span><b>'+c.n+'</b><small>'+c.d+'</small></button>'});h+='</div><div class="foot">Prototype : contenus d’exemple, à valider par des interprètes.</div>'}
+  else{var cs=CATS.filter(function(c){return norm(c.n).indexOf(q)>=0}),ps=ALL.filter(function(id){return norm(IDX[id].fr).indexOf(q)>=0}).slice(0,30);
+   h+='<div class="wrap">';cs.forEach(function(c){h+='<button class="tile" style="width:100%;margin-bottom:10px;min-height:0" data-c="'+c.id+'"><b>'+c.i+' '+c.n+'</b><small>Ouvrir la rubrique</small></button>'});
+   ps.forEach(function(id){h+=card(id,true)});if(!cs.length&&!ps.length)h+='<div class="empty">Aucun résultat. Essayez un autre mot.</div>';h+='</div>'}}
+ else if(v==="cat"){var c=CATS.filter(function(x){return x.id===S.c})[0];setBar(c.n);h+='<div class="wrap">';
+  if(c.s){h+='<div class="chips">';c.s.forEach(function(n,i){h+='<button class="chip" data-s="'+i+'" aria-pressed="'+(S.s===i)+'">'+n+'</button>'});h+='</div>'}
+  c.x[c.s?S.s:0].forEach(function(t,ii){h+=card(c.id+"-"+(c.s?S.s:0)+"-"+ii)});h+='</div>'}
+ else if(v==="fav"){setBar("Favoris");var k=Object.keys(FAV).filter(function(i){return FAV[i]&&IDX[i]});h+='<div class="wrap">';k.forEach(function(id){h+=card(id,true)});if(!k.length)h+='<div class="empty">Aucun favori pour l’instant.<br>Touchez ♡ sur une phrase pour l’ajouter ici.</div>';h+='</div>'}
+ else if(v==="stats"){setBar("Statistiques");var to=0,tp=0,m={};Object.keys(ST.o).forEach(function(i){to+=ST.o[i];m[i]=(m[i]||0)+ST.o[i]});Object.keys(ST.p).forEach(function(i){tp+=ST.p[i];m[i]=(m[i]||0)+ST.p[i]});
+  var top=Object.keys(m).filter(function(i){return IDX[i]}).sort(function(a,b){return m[b]-m[a]}).slice(0,8);
+  h+='<div class="wrap"><div class="stat"><b>'+to+'</b> phrases consultées</div><div class="stat"><b>'+tp+'</b> audios écoutés</div><div class="stat"><strong>Les plus utilisées</strong><br>';
+  h+=top.length?top.map(function(i){return m[i]+' × '+IDX[i].fr}).join('<br>'):'<span style="color:var(--mu)">Rien pour l’instant.</span>';
+  h+='</div><div class="foot">Statistiques enregistrées sur cet appareil uniquement.</div><button class="btn alt" data-a="rst">Réinitialiser</button></div>'}
+ else if(v==="memo"){setBar("Mémo");h+='<div class="wrap"><p style="margin-top:0;color:var(--mu)">Notez ici vos remarques et pistes d’amélioration de l’application.</p><textarea id="memo" aria-label="Mémo">'+''+'</textarea><button class="btn" data-a="cp">Copier le texte</button><label style="display:block;margin-top:16px"><input type="checkbox" id="ids"'+(S.ids?' checked':'')+'> Afficher les codes des fichiers audio</label></div>'}
+ $("view").innerHTML=h;
+ if(v==="memo")$("memo").value=MEMO}
+function go(v,c){S.v=v;S.c=c||null;S.s=0;S.o=null;if(v!=="home"){S.q="";$("q").value=""}render();window.scrollTo(0,0)}
+var cur;
+document.addEventListener("click",function(e){
+ var t=e.target.closest("button");if(!t)return;var d=t.dataset;
+ if(d.c)return go("cat",d.c);
+ if(d.s!==undefined){S.s=+d.s;S.o=null;return render()}
+ if(d.o){S.o=S.o===d.o?null:d.o;if(S.o){ST.o[d.o]=(ST.o[d.o]||0)+1;sv("sk_st",ST)}return render()}
+ if(d.f){FAV[d.f]=!FAV[d.f];sv("sk_fav",FAV);return render()}
+ if(d.p){ST.p[d.p]=(ST.p[d.p]||0)+1;sv("sk_st",ST);if(cur)cur.pause();cur=new Audio("audio/"+d.p+"-"+d.l+".mp3");cur.play().catch(function(){toast("Audio à venir")});return}
+ if(d.m){var s=t.closest(".body").querySelector(".slot");s.innerHTML="";var el=document.createElement(d.m==="i"?"img":"video");
+  if(d.m==="i"){el.alt="";el.src="img/"+d.id+".jpg"}else{el.controls=true;el.playsInline=true;el.src="video/"+d.id+".mp4"}
+  el.onerror=function(){s.innerHTML="";toast(d.m==="i"?"Image à venir":"Vidéo à venir")};s.appendChild(el);return}
+ if(d.v)return go(d.v);
+ if(d.a==="rst"){ST={o:{},p:{}};sv("sk_st",ST);return render()}
+ if(d.a==="cp"){try{navigator.clipboard.writeText(MEMO);toast("Texte copié")}catch(x){toast("Copie impossible")}return}
+ if(t.id==="back")go("home")});
+document.addEventListener("input",function(e){
+ if(e.target.id==="q"){S.q=e.target.value;S.o=null;render()}
+ if(e.target.id==="memo"){MEMO=e.target.value;sv("sk_memo",MEMO)}});
+document.addEventListener("change",function(e){if(e.target.id==="ids"){S.ids=e.target.checked}});
+var N=[["home","🏠","Accueil"],["fav","♥","Favoris"],["stats","📊","Stats"],["memo","📝","Mémo"]];
+$("nav").innerHTML=N.map(function(n){return '<button data-v="'+n[0]+'"><span aria-hidden="true">'+n[1]+'</span>'+n[2]+'</button>'}).join("");
+$("hf").innerHTML=LG.map(function(l){return '<span class="fl" title="'+l.n+'">'+l.f+'</span>'}).join("");
+render();
+try{if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}
 </script>
 </body>
 </html>
