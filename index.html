@@ -35,10 +35,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .chip{flex:0 0 auto;border:1.5px solid var(--br);background:transparent;color:var(--br);border-radius:999px;padding:7px 14px;font-size:.9rem}
 .chip[aria-pressed="true"]{background:var(--br);color:var(--bi)}
 .card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;margin-bottom:10px;overflow:hidden}
-.card .head{all:unset;box-sizing:border-box;flex:1;padding:15px 14px;font-weight:600;cursor:pointer}
+.card .head{all:unset;box-sizing:border-box;flex:1;display:flex;align-items:center;gap:12px;padding:15px 14px;font-weight:600;cursor:pointer}
 .card .head:focus-visible{outline:3px solid var(--ac);outline-offset:-3px}
 .fav{border:0;background:none;font-size:1.4rem;padding:8px 14px;color:var(--br)}
 .sub{display:block;font-weight:400;color:var(--mu);font-size:.75rem}
+.th{flex:0 0 54px;width:54px;height:54px;border-radius:12px;background:var(--so);display:flex;align-items:center;justify-content:center;font-size:1.8rem;overflow:hidden}.th img{width:100%;height:100%;object-fit:cover}
+.card.itm{margin-left:14px;border-left:4px solid var(--br)}.card.par{border-color:var(--br)}
+.scale{margin:0 0 12px}.sb{display:flex;gap:3px}.sb span{flex:1;text-align:center;color:#fff;font-weight:700;padding:12px 0;border-radius:8px;font-size:.9rem}.sl{display:flex;justify-content:space-between;font-size:.75rem;color:var(--mu);margin-top:4px}
 .body{padding:0 14px 14px}
 .row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--ln)}
 .ln{flex:1;font-weight:500}
@@ -88,14 +91,14 @@ var CATS=[
 {id:"voc",n:"Vocabulaire",i:"🗣️",d:"Mots du quotidien",s:null,x:[["Oui","Non","Merci","Je ne comprends pas","Doucement","Attendez","Fatigué","De l’eau"]]},
 {id:"corps",n:"Parties du corps",i:"🦴",d:"Nommer le corps",s:null,x:[["Tête","Cou","Épaule","Bras","Main","Poitrine","Ventre","Dos","Hanche","Genou","Pied"]]},
 {id:"cons",n:"Consentement",i:"✅",d:"Demander l’accord",s:null,x:[["Je vais vous toucher, êtes-vous d’accord ?","Puis-je vous installer sur le lit ?","Vous pouvez arrêter à tout moment.","Je dois découvrir la zone à soigner, est-ce possible ?"]]},
-{id:"dou",n:"Douleur",i:"😣",d:"Localiser et évaluer",s:null,x:[["Où avez-vous mal ?","Avez-vous mal en ce moment ?","La douleur est-elle forte ?","Est-ce que ça pique, ça tire ou ça serre ?","Dites-moi si la douleur augmente."]]},
+{id:"dou",n:"Douleur",i:"😣",d:"Questions, sensation, échelle",s:["Questions générales","Sensation de la douleur","Échelle de la douleur"],x:[["Avez-vous mal ?","Où avez-vous mal ? Montrez-moi où vous avez mal.","La douleur est-elle localisée ou suit-elle un trajet ?","Depuis quand avez-vous mal ?","Qu’est-ce qui augmente la douleur ?","Qu’est-ce qui soulage la douleur ?"],[{t:"À propos de votre douleur, quelle image illustre le mieux la sensation ressentie ? S’agit-il d’une :",it:[{t:"Brûlure",e:"🔥"},{t:"Décharge électrique",e:"⚡"},{t:"Piqûre",e:"📌"},{t:"Fourmillements",e:"🐜"},{t:"Coup de poignard",e:"🗡️"},{t:"Pulsations",e:"💓"},{t:"Autre",e:"❓"}]}],[{t:"Sur une échelle de 0 à 10, quelle est l’intensité de votre douleur ? 0 signifie que vous n’avez aucune douleur, 10 une douleur maximale insupportable.",it:[{t:"0 : aucune douleur",e:"🙂"},{t:"10 : douleur maximale imaginable",e:"😖"}]}]]},
 {id:"neu",n:"Champ neurologique",i:"🧠",d:"Anamnèse, bilan, exercices",s:CH,x:[["Avez-vous des fourmillements ?","Avez-vous du mal à marcher ?","Avez-vous fait des chutes récemment ?"],["Serrez ma main.","Bougez les orteils.","Sentez-vous ce contact ?","Fermez les yeux."],["Levez la jambe doucement.","Essayez de vous lever avec mon aide.","Répétez dix fois."]]},
 {id:"resp",n:"Champ respiratoire",i:"🫁",d:"Anamnèse, bilan, exercices",s:CH,x:[["Toussez-vous ?","Avez-vous du mal à respirer ?","Avez-vous des crachats ?"],["Respirez profondément.","Toussez fort.","Soufflez dans ma main."],["Inspirez par le nez.","Soufflez doucement par la bouche.","Toussez pour dégager."]]},
 {id:"msk",n:"Champ musculo-squelettique",i:"💪",d:"Anamnèse, bilan, exercices",s:CH,x:[["Depuis quand avez-vous mal ?","Avez-vous eu une chute ou un accident ?","Quel métier faites-vous ?"],["Pliez le genou.","Levez le bras.","Poussez contre ma main."],["Faites cet exercice dix fois.","Marchez doucement.","Reposez-vous entre chaque série."]]},
 {id:"teg",n:"Champ tégumentaire",i:"🩹",d:"Anamnèse, bilan, exercices",s:CH,x:[["Comment s’est faite cette plaie ?","Avez-vous des démangeaisons ?","Avez-vous mal à la cicatrice ?"],["Je vais regarder votre peau.","Est-ce que la peau tire ?","Pouvez-vous bouger cette zone ?"],["Ne grattez pas la zone.","Appliquez la crème deux fois par jour.","Protégez la cicatrice du soleil."]]}
 ];
 var IDX={},ALL=[];
-CATS.forEach(function(c,ci){c.x.forEach(function(L,si){L.forEach(function(t,ii){var id=c.id+"-"+si+"-"+ii;IDX[id]={fr:t,c:c,si:si};ALL.push(id)})})});
+CATS.forEach(function(c){c.x.forEach(function(L,si){L.forEach(function(t,ii){var id=c.id+"-"+si+"-"+ii,tx=typeof t==="string"?t:t.t;IDX[id]={fr:tx,c:c,si:si,h:!!t.it};ALL.push(id);if(t.it)t.it.forEach(function(u,k){var j=id+"-"+k;IDX[j]={fr:u.t,c:c,si:si,e:u.e,par:id};ALL.push(j)})})})});
 function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 var FAV=ld("sk_fav",{}),ST=ld("sk_st",{o:{},p:{}}),MEMO=ld("sk_memo","");
@@ -104,9 +107,9 @@ var $=function(i){return document.getElementById(i)};
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},1800)}
 function card(id,showCat){
- var it=IDX[id],o=S.o===id,f=FAV[id],h='<div class="card"><div class="top"><button class="head" data-o="'+id+'" aria-expanded="'+o+'">'+it.fr+(showCat?'<span class="sub">'+it.c.n+(it.c.s?' · '+it.c.s[it.si]:'')+'</span>':'')+'</button><button class="fav" data-f="'+id+'" aria-pressed="'+!!f+'" aria-label="Favori">'+(f?'♥':'♡')+'</button></div>';
+ var it=IDX[id],o=S.o===id,f=FAV[id],h='<div class="card'+(it.par?' itm':'')+(it.h?' par':'')+'"><div class="top"><button class="head" data-o="'+id+'" aria-expanded="'+o+'">'+(it.e?'<span class="th" data-th="'+id+'">'+it.e+'</span>':'')+'<span>'+it.fr+(showCat?'<span class="sub">'+it.c.n+(it.c.s?' · '+it.c.s[it.si]:'')+'</span>':'')+'</span></button><button class="fav" data-f="'+id+'" aria-pressed="'+!!f+'" aria-label="Favori">'+(f?'♥':'♡')+'</button></div>';
  if(o){h+='<div class="body">';LG.forEach(function(l){h+='<div class="row"><span class="fl">'+l.f+'</span><span class="ln">'+l.n+'</span><button class="play" data-p="'+id+'" data-l="'+l.k+'" aria-label="Écouter en '+l.n+'">▶</button></div>'});
- h+=(S.ids?'<div class="code">Codes audio : '+id+'-shi.mp3, '+id+'-com.mp3, '+id+'-kib.mp3</div>':'')+'<div class="media"><button class="mb" data-m="i" data-id="'+id+'">🖼 Image</button><button class="mb" data-m="v" data-id="'+id+'">🎬 Vidéo</button></div><div class="slot"></div></div>'}
+ h+=(S.ids?'<div class="code">Code : '+id+' (audio : '+id+'-shi, '+id+'-com, '+id+'-kib)</div>':'')+'<div class="media"><button class="mb" data-m="i" data-id="'+id+'">🖼 Image</button><button class="mb" data-m="v" data-id="'+id+'">🎬 Vidéo</button></div><div class="slot"></div></div>'}
  return h+'</div>'}
 function setBar(t){$("hometop").hidden=S.v!=="home";$("topbar").hidden=S.v==="home";$("ttl").textContent=t||""}
 function render(){
@@ -119,7 +122,7 @@ function render(){
    ps.forEach(function(id){h+=card(id,true)});if(!cs.length&&!ps.length)h+='<div class="empty">Aucun résultat. Essayez un autre mot.</div>';h+='</div>'}}
  else if(v==="cat"){var c=CATS.filter(function(x){return x.id===S.c})[0];setBar(c.n);h+='<div class="wrap">';
   if(c.s){h+='<div class="chips">';c.s.forEach(function(n,i){h+='<button class="chip" data-s="'+i+'" aria-pressed="'+(S.s===i)+'">'+n+'</button>'});h+='</div>'}
-  c.x[c.s?S.s:0].forEach(function(t,ii){h+=card(c.id+"-"+(c.s?S.s:0)+"-"+ii)});h+='</div>'}
+  c.x[c.s?S.s:0].forEach(function(t,ii){var id=c.id+"-"+(c.s?S.s:0)+"-"+ii;h+=card(id);if(c.id==="dou"&&S.s===2&&ii===0)h+=scaleBar();if(t.it)t.it.forEach(function(u,k){h+=card(id+"-"+k)})});h+='</div>'}
  else if(v==="fav"){setBar("Favoris");var k=Object.keys(FAV).filter(function(i){return FAV[i]&&IDX[i]});h+='<div class="wrap">';k.forEach(function(id){h+=card(id,true)});if(!k.length)h+='<div class="empty">Aucun favori pour l’instant.<br>Touchez ♡ sur une phrase pour l’ajouter ici.</div>';h+='</div>'}
  else if(v==="stats"){setBar("Statistiques");var to=0,tp=0,m={};Object.keys(ST.o).forEach(function(i){to+=ST.o[i];m[i]=(m[i]||0)+ST.o[i]});Object.keys(ST.p).forEach(function(i){tp+=ST.p[i];m[i]=(m[i]||0)+ST.p[i]});
   var top=Object.keys(m).filter(function(i){return IDX[i]}).sort(function(a,b){return m[b]-m[a]}).slice(0,8);
@@ -128,19 +131,21 @@ function render(){
   h+='</div><div class="foot">Statistiques enregistrées sur cet appareil uniquement.</div><button class="btn alt" data-a="rst">Réinitialiser</button></div>'}
  else if(v==="memo"){setBar("Mémo");h+='<div class="wrap"><p style="margin-top:0;color:var(--mu)">Notez ici vos remarques et pistes d’amélioration de l’application.</p><textarea id="memo" aria-label="Mémo">'+''+'</textarea><button class="btn" data-a="cp">Copier le texte</button><label style="display:block;margin-top:16px"><input type="checkbox" id="ids"'+(S.ids?' checked':'')+'> Afficher les codes des fichiers audio</label></div>'}
  $("view").innerHTML=h;
- if(v==="memo")$("memo").value=MEMO}
+ if(v==="memo")$("memo").value=MEMO;thumbs()}
 function go(v,c){S.v=v;S.c=c||null;S.s=0;S.o=null;if(v!=="home"){S.q="";$("q").value=""}render();window.scrollTo(0,0)}
-var cur;
+var cur,AE=["mp3","m4a"],IE=["jpg","png","webp"],VE=["mp4","mov"],TH={};
+function scaleBar(){var h='<div class="scale"><div class="sb">';for(var n=0;n<=10;n++)h+='<span style="background:hsl('+(125-12.5*n)+',62%,40%)">'+n+'</span>';return h+'</div><div class="sl"><span>0 · Aucune douleur</span><span>10 · Maximale</span></div></div>'}
+function thumbs(){document.querySelectorAll("[data-th]").forEach(function(s){var id=s.dataset.th;if(TH[id]===false)return;if(TH[id]){s.innerHTML='<img alt="" src="'+TH[id]+'">';return}var i=0;(function nx(){if(i>=IE.length){TH[id]=false;return}var u="img/"+id+"."+IE[i],im=new Image();im.onload=function(){TH[id]=u;s.innerHTML="";s.appendChild(im)};im.onerror=function(){i++;nx()};im.src=u})()})}
+function playA(id,l,i){if(i>=AE.length){toast("Audio à venir");return}var a=new Audio("audio/"+id+"-"+l+"."+AE[i]);cur=a;a.play().catch(function(){if(cur===a)playA(id,l,i+1)})}
+function showM(s,m,id,i){var ex=m==="i"?IE:VE;s.innerHTML="";if(i>=ex.length){toast(m==="i"?"Image à venir":"Vidéo à venir");return}var el=document.createElement(m==="i"?"img":"video");if(m==="i"){el.alt=""}else{el.controls=true;el.playsInline=true}el.onerror=function(){showM(s,m,id,i+1)};el.src=(m==="i"?"img/":"video/")+id+"."+ex[i];s.appendChild(el)}
 document.addEventListener("click",function(e){
  var t=e.target.closest("button");if(!t)return;var d=t.dataset;
  if(d.c)return go("cat",d.c);
  if(d.s!==undefined){S.s=+d.s;S.o=null;return render()}
  if(d.o){S.o=S.o===d.o?null:d.o;if(S.o){ST.o[d.o]=(ST.o[d.o]||0)+1;sv("sk_st",ST)}return render()}
  if(d.f){FAV[d.f]=!FAV[d.f];sv("sk_fav",FAV);return render()}
- if(d.p){ST.p[d.p]=(ST.p[d.p]||0)+1;sv("sk_st",ST);if(cur)cur.pause();cur=new Audio("audio/"+d.p+"-"+d.l+".mp3");cur.play().catch(function(){toast("Audio à venir")});return}
- if(d.m){var s=t.closest(".body").querySelector(".slot");s.innerHTML="";var el=document.createElement(d.m==="i"?"img":"video");
-  if(d.m==="i"){el.alt="";el.src="img/"+d.id+".jpg"}else{el.controls=true;el.playsInline=true;el.src="video/"+d.id+".mp4"}
-  el.onerror=function(){s.innerHTML="";toast(d.m==="i"?"Image à venir":"Vidéo à venir")};s.appendChild(el);return}
+ if(d.p){ST.p[d.p]=(ST.p[d.p]||0)+1;sv("sk_st",ST);if(cur)cur.pause();playA(d.p,d.l,0);return}
+ if(d.m){showM(t.closest(".body").querySelector(".slot"),d.m,d.id,0);return}
  if(d.v)return go(d.v);
  if(d.a==="rst"){ST={o:{},p:{}};sv("sk_st",ST);return render()}
  if(d.a==="cp"){try{navigator.clipboard.writeText(MEMO);toast("Texte copié")}catch(x){toast("Copie impossible")}return}
